@@ -151,6 +151,7 @@ footer {text-align:center;color:var(--muted);padding:20px;font-size:12px}
   <div class="panel">
     <h2>Owner Dashboard</h2>
     <p id="ownerInfo" class="count">Owner account</p>
+<p id="dashboardClock" class="count">Loading date and time...</p>
 
     <button id="refreshButton">Refresh Queue</button>
     <button id="logoutButton" class="danger">Sign Out</button>
@@ -288,6 +289,25 @@ const account = new Account(client);
 let jwt = "";
 
 const el = id => document.getElementById(id);
+  function updateDashboardClock() {
+  const now = new Date();
+
+  el("dashboardClock").textContent =
+    now.toLocaleDateString("en-LK", {
+      weekday:"long",
+      year:"numeric",
+      month:"long",
+      day:"numeric"
+    }) + " · " +
+    now.toLocaleTimeString("en-LK", {
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit"
+    });
+}
+
+updateDashboardClock();
+setInterval(updateDashboardClock,1000);
 
 function status(id,message,type="") {
   el(id).textContent = message;
