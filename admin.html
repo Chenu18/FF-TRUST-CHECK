@@ -529,18 +529,24 @@ document.querySelectorAll(".nav button").forEach(button => {
   });
 });
 
+
 el("loginForm").addEventListener("submit",async event => {
   event.preventDefault();
 
   const button = el("loginButton");
   button.disabled = true;
-  status("loginStatus","Signing in...");
+  status("loginStatus","Checking existing session...");
 
   try {
-    await account.createEmailPasswordSession(
-      el("email").value.trim(),
-      el("password").value
-    );
+    try {
+      await account.get();
+    } catch {
+      status("loginStatus","Signing in...");
+      await account.createEmailPasswordSession(
+        el("email").value.trim(),
+        el("password").value
+      );
+    }
 
     await createJWT();
 
