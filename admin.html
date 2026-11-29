@@ -562,7 +562,19 @@ el("loginForm").addEventListener("submit",async event => {
     button.disabled = false;
   }
 });
+(async function restoreSession() {
+  try {
+    await account.get();
+    await createJWT();
 
+    el("login").classList.add("hidden");
+    el("dashboard").classList.remove("hidden");
+
+    await loadQueue();
+  } catch (error) {
+    status("loginStatus","No active session. Please sign in.");
+  }
+})();
 el("refreshButton").addEventListener("click",loadQueue);
 
 el("logoutButton").addEventListener("click",async () => {
