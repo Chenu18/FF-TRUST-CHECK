@@ -442,6 +442,11 @@ async function loadQueue() {
     const contacts = data.contact_messages || [];
 
     setOverview(phones,sellers,contacts);
+    el("mainStatus").textContent =
+  "Pending: " +
+  (phones.length + sellers.length + contacts.length) +
+  " items · Last updated: " +
+  new Date().toLocaleTimeString();
 
     displayRecords(
       "phoneList",
