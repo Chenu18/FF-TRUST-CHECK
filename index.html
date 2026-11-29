@@ -403,12 +403,32 @@ button:disabled { opacity:.6; cursor:not-allowed; }
       <div class="form-grid">
         <div class="field">
           <label for="businessName">Business or seller name *</label>
-          <input id="businessName" maxlength="100" required>
+         <input id="businessName" maxlength="100" required>
         </div>
+
+        <div class="field">
+          <label for="sellerPlatform">Platform *</label>
+          <select id="sellerPlatform" required>
+            <option value="">Choose platform</option>
+            <option value="tiktok">TikTok</option>
+            <option value="youtube">YouTube</option>
+            <option value="facebook">Facebook</option>
+            <option value="instagram">Instagram</option>
+            <option value="free-fire">Free Fire</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="sellerUsername">Public username *</label>
+          <input id="sellerUsername" maxlength="100" required>
+        </div>
+
         <div class="field">
           <label for="whatsapp">WhatsApp number *</label>
           <input id="whatsapp" type="tel" maxlength="25" required>
         </div>
+
         <div class="field full">
           <label for="profiles">Public seller profile links (optional)</label>
           <textarea id="profiles" rows="3" maxlength="1000"></textarea>
@@ -707,13 +727,15 @@ document.getElementById("sellerForm").addEventListener("submit", async (event) =
   const status = document.getElementById("sellerStatus");
   const button = document.getElementById("sellerSubmitButton");
   button.disabled = true;
-  status.textContent = "Submitting...";
-  try {
-    await postApi("seller-application", {
-      business_name: document.getElementById("businessName").value.trim(),
-      whatsapp_number: document.getElementById("whatsapp").value.trim(),
-      profile_links: document.getElementById("profiles").value.trim()
-    });
+ status.textContent = "Submitting...";
+try {
+  await postApi("seller-application", {
+    business_name: document.getElementById("businessName").value.trim(),
+    whatsapp_number: document.getElementById("whatsapp").value.trim(),
+    profile_links: document.getElementById("profiles").value.trim(),
+    platform: document.getElementById("sellerPlatform").value,
+    username: document.getElementById("sellerUsername").value.trim()
+  });
     status.textContent = "Application received. It is pending manual review.";
     form.reset();
   } catch (err) {
