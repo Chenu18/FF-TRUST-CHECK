@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="FF Trust Check — gaming seller safety and scam awareness.">
+<title>FF Trust Check | Gaming Safety</title>
+<style>
+:root {
+  --bg:#10131b; --panel:#191f2b; --panel2:#202838;
+  --text:#f3f5f9; --muted:#a7b0c0; --accent:#e9b949;
+  --border:#303a4b; --green:#55c99a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Arial, sans-serif; line-height:1.6;
+}
+header {
+  position:sticky; top:0; z-index:5;
+  background:#10131bf2; border-bottom:1px solid var(--border);
+  padding:14px 5%;
+  display:flex; justify-content:space-between; align-items:center;
+  gap:15px; flex-wrap:wrap;
+}
+.logo {font-size:21px;font-weight:800;color:var(--accent)}
+nav {display:flex;gap:15px;flex-wrap:wrap}
+a {color:inherit;text-decoration:none}
+nav a {font-size:14px;color:var(--muted)}
+nav a:hover {color:var(--accent)}
+select,input,textarea,button {
+  font:inherit; border-radius:9px; padding:12px;
+}
+select,input,textarea {
+  width:100%; background:#111722; color:white;
+  border:1px solid var(--border);
+}
+button {
+  border:0; background:var(--accent); color:#171717;
+  font-weight:700; cursor:pointer;
+}
+button:hover {filter:brightness(1.08)}
+.container {width:min(1050px,90%);margin:auto}
+.hero {text-align:center;padding:65px 0 35px}
+.hero h1 {font-size:clamp(30px,5vw,48px);line-height:1.15}
+.hero p {color:var(--muted);max-width:650px;margin:15px auto}
+.accent {color:var(--accent)}
+.panel {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;padding:22px;margin:20px 0;
+}
+.search-grid {
+  display:grid;grid-template-columns:1fr 2fr auto;
+  gap:10px;align-items:end;
+}
+.field {display:grid;gap:7px}
+label {font-size:13px;color:var(--muted)}
+.ad {
+  border:1px dashed #596274;border-radius:10px;
+  min-height:90px;display:flex;align-items:center;
+  justify-content:center;text-align:center;color:var(--muted);
+  margin:22px 0;padding:15px;font-size:13px;
+}
+.ad small {display:block;color:#7f899a}
+.cards {
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:15px;margin:25px 0;
+}
+.card {
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:18px;
+}
+.card h3 {margin-top:0}
+.muted {color:var(--muted)}
+section {scroll-margin-top:85px}
+.form-grid {display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.full {grid-column:1/-1}
+.notice {
+  background:#292719;border:1px solid #65552b;
+  padding:13px;border-radius:10px;color:#f2d995;
+  font-size:13px;
+}
+footer {
+  border-top:1px solid var(--border);margin-top:45px;
+  padding:30px 0;color:var(--muted);font-size:13px;
+}
+footer a {text-decoration:underline}
+#message {color:var(--muted);margin-top:12px}
+@media(max-width:700px) {
+  header {justify-content:center}
+  nav {justify-content:center}
+  .search-grid,.cards,.form-grid {grid-template-columns:1fr}
+  .full {grid-column:auto}
+  .hero {padding-top:40px}
+}
+
+/* MULTIPLE SIDE ADVERTISEMENT SLOTS */
+.side-ad-column {
+  position: fixed;
+  top: 110px;
+  bottom: 15px;
+  width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  z-index: 5;
+  scrollbar-width: thin;
+}
+
+.side-ad-column.left {
+  left: 12px;
+}
+
+.side-ad-column.right {
+  right: 12px;
+}
+
+.side-ad-slot {
+  min-height: 220px;
+  flex: 0 0 220px;
+  background: #171b25;
+  border: 1px dashed #454b59;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  color: #aab1c0;
+  font-size: 12px;
+}
+
+.side-ad-slot .ad-label {
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #858d9d;
+  margin-bottom: 12px;
+}
+
+/* Hide side ads on smaller screens */
+@media (max-width: 1250px) {
+  .side-ad-column {
+    display: none;
+  }
+}
+.side-ad-slot ins,
+.side-ad-slot iframe {
+  max-width: 100%;
+}
+/* MOBILE ADVERTISEMENT SLOTS */
+.mobile-ad-slot {
+  display: none;
+  width: 100%;
+  min-height: 100px;
+  margin: 20px auto;
+  padding: 15px;
+  background: #171b25;
+  border: 1px dashed #454b59;
+  border-radius: 10px;
+  text-align: center;
+  color: #aab1c0;
+  font-size: 12px;
+}
+
+@media (max-width: 1250px) {
+  .mobile-ad-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+#backToTop {
+  position: fixed;
+  bottom: 25px;
+  right: 22px;
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 50%;
+  background: #d62839;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+  display: none;
+  z-index: 100;
+}
+</style>
+</head>
+<body>
+
+<!-- LEFT ADVERTISEMENT COLUMN -->
+<div class="side-ad-column left">
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 1</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 2</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 3</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 4</span>
+  </div>
+
+</div>
+
+<!-- RIGHT ADVERTISEMENT COLUMN -->
+<div class="side-ad-column right">
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 5</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 6</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 7</span>
+  </div>
+
+  <div class="side-ad-slot">
+    <span class="ad-label">ADVERTISEMENT</span>
+    <span>Ad Space 8</span>
+  </div>
+
+</div>
+
+<header>
+  <a class="logo" href="#">FF TRUST CHECK</a>
+  <nav>
+    <a href="#about">About Us</a>
+    <a href="#privacy-policy">Privacy Policy</a>
+    <a href="#search" data-en="Search" data-si="සොයන්න" data-ta="தேடுக">Search</a>
+    <a href="#safety" data-en="Safety Centre" data-si="ආරක්ෂාව" data-ta="பாதுகாப்பு">Safety Centre</a>
+    <a href="#verified" data-en="Seller application" data-si="විකුණුම්කරු" data-ta="விற்பனையாளர்">Seller application</a>
+    <a href="#about" data-en="About" data-si="අප ගැන" data-ta="எங்களைப் பற்றி">About</a>
+  </nav>
+  <select id="language" aria-label="Language" style="width:auto">
+    <option value="en">English</option>
+    <option value="si">සිංහල</option>
+    <option value="ta">தமிழ்</option>
+  </select>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Make safer <span class="accent">gaming decisions.</span></h1>
+    <p>
+      Search public gaming seller names, learn about reported risks,
+      and understand how to protect yourself from online scams.
+    </p>
+    <a href="#search"><button type="button">Search a seller</button></a>
+  </section>
+
+  <div class="ad">
+    <div>ADVERTISEMENT SPACE
+      <small>Homepage banner placement</small>
+    </div>
+  </div>
+
+  <section id="search" class="panel">
+    <h2>Search a gaming seller</h2>
+    <p class="muted">Search using the platform and the seller's public username.</p>
+    <div class="search-grid">
+      <div class="field">
+        <label for="platform">Gaming platform</label>
+       <select id="platform">
+  <option value="">Choose platform</option>
+  <option value="tiktok">TikTok</option>
+  <option value="youtube">YouTube</option>
+  <option value="facebook">Facebook</option>
+  <option value="instagram">Instagram</option>
+  <option value="free-fire">Free Fire</option>
+  <option value="other">Other</option>
+</select>      </div>
+      <div class="field">
+        <label for="username">Public username</label>
+        <input id="username" maxlength="60"
+          placeholder="Enter public username">
+      </div>
+      <button type="button" id="searchBtn">Search</button>
+    </div>
+   <p id="message" role="status">
+  Enter a public username to search.
+</p>
+<div id="results" aria-live="polite"></div>    <div class="ad">
+      <div>ADVERTISEMENT SPACE
+        <small>Search page placement</small>
+      </div>
+    </div>
+  </section>
+<div class="mobile-ad-slot">
+  <strong>ADVERTISEMENT</strong>
+  <span>Mobile Ad Space 1</span>
+</div>
+  <section class="cards">
+    <div class="card">
+      <h3>Seller safety</h3>
+      <p class="muted">Check reviewed public information before making decisions.</p>
+    </div>
+    <div class="card">
+      <h3>Report concerns</h3>
+      <p class="muted">Submit a concern for review through the proper reporting process.</p>
+    </div>
+    <div class="card">
+      <h3>Learn to stay safe</h3>
+      <p class="muted">Understand common online scams and safer practices.</p>
+    </div>
+  </section>
+
+  <section id="safety" class="panel">
+    <h2>Safety Centre</h2>
+    <h3>Before trusting a gaming seller</h3>
+    <ul>
+      <li>Check whether the seller's public identity is consistent.</li>
+      <li>Be careful with pressure to make quick payments.</li>
+      <li>Keep transaction records and relevant communications.</li>
+      <li>Never share passwords, login codes or recovery details.</li>
+      <li>Remember that a report is not automatically proof of wrongdoing.</li>
+    </ul>
+    <div class="notice">
+      FF Trust Check is an independent safety-information project.
+      It is not affiliated with or endorsed by game publishers.
+    </div>
+  </section>
+
+  <section id="verified" class="panel">
+    <h2>Apply as a verified seller</h2>
+    <p class="muted">
+      Applications will be reviewed manually. Submitting an application
+      does not automatically grant verified status.
+    </p>
+    <form id="sellerForm">
+      <div class="form-grid">
+        <div class="field">
+          <label for="businessName">Business or seller name *</label>
+          <input id="businessName" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="whatsapp">WhatsApp number *</label>
+          <input id="whatsapp" type="tel" maxlength="25" required>
+        </div>
+        <div class="field full">
+          <label for="profiles">Public seller profile links (optional)</label>
+          <textarea id="profiles" rows="3" maxlength="1000"></textarea>
+        </div>
+      </div>
+      <p class="notice">
+        Your WhatsApp number is private and will not be displayed publicly.
+        The application service is not connected yet.
+      </p>
+      <button type="submit">Application service coming soon</button>
+    </form>
+  </section>
+
+  <section id="about" class="panel">
+    <h2>About FF Trust Check</h2>
+    <p class="muted">
+      An independent gaming safety project intended to help users
+      understand public seller information and reported concerns.
+      Records are subject to moderation, correction and appeal.
+    </p>
+    <p class="muted">
+      A report is an allegation, not proof. We do not publish private
+      phone numbers or unreviewed accusations as established facts.
+    </p>
+  </section>
+
+  <div class="ad">
+    <div>ADVERTISEMENT SPACE
+      <small>Footer placement</small>
+    </div>
+  </div>
+<section id="contact" class="panel">
+  <h2>Contact FF Trust Check</h2>
+  <p class="muted">
+    Have a question, correction or general enquiry?
+    Send us a message.
+  </p>
+
+  <form id="contactForm">
+    <div class="form-grid">
+
+      <div class="field">
+        <label for="contactName">Your name *</label>
+        <input id="contactName" maxlength="100" required>
+      </div>
+
+      <div class="field">
+        <label for="contactEmail">Email or contact method *</label>
+        <input id="contactEmail" maxlength="150" required>
+      </div>
+
+      <div class="field full">
+        <label for="contactSubject">Subject *</label>
+        <input id="contactSubject" maxlength="150" required>
+      </div>
+
+      <div class="field full">
+        <label for="contactMessage">Message *</label>
+        <textarea id="contactMessage" rows="5" maxlength="2000" required></textarea>
+      </div>
+
+    </div>
+
+    <p class="notice">
+      Please do not include passwords, payment details or sensitive personal information.
+    </p>
+
+       <button type="submit">Send Message</button>
+    <p id="contactStatus" role="status"></p>
+  </form>
+</section>  
+</main>
+
+
+<footer>
+  <div class="container">
+    <p>FF Trust Check — Independent Gaming Safety Project</p>
+    <p>
+      <a href="#about">About</a> ·
+<a href="#contact">Contact Us</a> ·
+      <a href="#safety">Safety</a> ·
+      <a href="#advertising-disclosure">Advertising</a> ·
+      <a href="#privacy-policy">Privacy Policy</a> ·
+     <a href="mailto:chenulagajanayake@gmail.com">Contact</a> ·
+<a href="https://www.tiktok.com/@darkz_apps" target="_blank" rel="noopener noreferrer">
+  TikTok: @darkz_apps
+</a>    </p>
+    <p>
+      Privacy policy and moderation rules must be finalised before launch.
+      (A Site By DARKZ)
+    </p>
+  </div>
+</footer>
+
+<section id="advertising-disclosure" class="panel">
+  <div class="container">
+    <h2>Advertising Disclosure</h2>
+    <p>
+      FF Trust Check may display advertisements from third-party
+      advertising providers. These advertisements help support
+      the operation and maintenance of this website.
+    </p>
+    <p>
+      Advertisements are separate from our seller reviews,
+      search results and moderation decisions. Paid advertising
+      does not influence our safety assessments.
+    </p>
+  </div>
+</section>
+
+<section id="about" class="panel">
+  <div class="container">
+    <h2>About FF Trust Check</h2>
+    <p>
+      FF Trust Check is an independent platform focused on
+      improving awareness of online gaming seller scams.
+    </p>
+
+    <h3>Our Review Methodology</h3>
+    <ul>
+      <li>Seller profiles are reviewed before publication.</li>
+      <li>Reports are assessed by moderators.</li>
+      <li>Allegations are not automatically treated as proof.</li>
+      <li>Public information is limited to approved content.</li>
+      <li>Corrections and appeals can be requested.</li>
+    </ul>
+
+    <h3>Our Independence</h3>
+    <p>
+      FF Trust Check is not affiliated with or endorsed by
+      TikTok, YouTube, Facebook, Instagram or Garena.
+    </p>
+  </div>
+</section>
+
+</footer>
+
+<script>
+const languageSelect = document.getElementById("language");
+
+const translations = {
+  en: {
+    search: "Search",
+    safety: "Safety Centre",
+    seller: "Seller application",
+    about: "About"
+  },
+  si: {
+    search: "සොයන්න",
+    safety: "ආරක්ෂාව",
+    seller: "විකුණුම්කරු",
+    about: "අප ගැන"
+  },
+  ta: {
+    search: "தேடுக",
+    safety: "பாதுகாப்பு",
+    seller: "விற்பனையாளர்",
+    about: "எங்களைப் பற்றி"
+  }
+};
+
+languageSelect.addEventListener("change", () => {
+  const lang = languageSelect.value;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    el.textContent = el.dataset[lang];
+  });
+});
+
+
+ const API_URL = "https://starter-function-0lm9.sgp.appwrite.run/search";
+
+document.getElementById("searchBtn").addEventListener("click", async () => {
+  const platform = document.getElementById("platform").value;
+  const username = document.getElementById("username").value.trim();
+  const message = document.getElementById("message");
+  const results = document.getElementById("results");
+  const button = document.getElementById("searchBtn");
+
+  results.replaceChildren();
+
+  if (!platform || !username) {
+    message.textContent = "Choose a platform and enter a public username.";
+    return;
+  }
+
+  message.textContent = "Searching...";
+  button.disabled = true;
+  button.textContent = "Searching...";
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        platform: platform,
+        username: username
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.ok) {
+      throw new Error(data.message || "Search failed.");
+    }
+
+    if (!data.results || data.results.length === 0) {
+      message.textContent = "No reviewed public profile found for that username.";
+      return;
+    }
+
+    message.textContent = "Reviewed public profiles found.";
+
+    data.results.forEach(seller => {
+      const card = document.createElement("div");
+      card.className = "card";
+
+      const name = document.createElement("h3");
+      name.textContent = seller.business_name || seller.username;
+
+      const usernameText = document.createElement("p");
+      usernameText.textContent = "Username: " + seller.username;
+
+      const description = document.createElement("p");
+      description.className = "muted";
+      description.textContent = seller.public_description || "No public description available.";
+
+      const status = document.createElement("p");
+      status.textContent = "Reviewed public profile";
+
+      card.append(name, usernameText, description, status);
+      results.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Search error:", error);
+    message.textContent =
+      "Unable to complete the search. Please try again later.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "Search";
+  }
+});
+document.getElementById("sellerForm").addEventListener("submit", event => {
+  event.preventDefault();
+  alert("Applications are not being accepted until the secure backend is ready.");
+});
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  backToTop.style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+<button id="backToTop" title="Back to top">↑</button>
+</body>
+</html>
