@@ -429,10 +429,7 @@ const password = el("password").value;
 console.log("Email present:", Boolean(email));
 console.log("Password present:", Boolean(password));
 
-await account.createEmailPasswordSession({
-  email: email,
-  password: password
-});
+await account.createEmailPasswordSession(email, password);
     await createJWT();
 
     el("password").value = "";
