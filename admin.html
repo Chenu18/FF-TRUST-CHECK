@@ -423,11 +423,10 @@ el("loginForm").addEventListener("submit",async event => {
 
   try {
 
-    await account.createEmailPasswordSession({
-      email:el("email").value.trim(),
-      password:el("password").value
-    });
-
+ await account.createEmailPasswordSession(
+  el("email").value.trim(),
+  el("password").value
+);
     await createJWT();
 
     el("password").value = "";
